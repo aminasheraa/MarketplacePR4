@@ -114,6 +114,7 @@
     <Compile Include="Helpers\UpdateOrderStatusDTO.cs" />
     <Compile Include="Helpers\Api.cs" />
     <Compile Include="Helpers\ApiModels.cs" />
+    <Compile Include="Helpers\Session.cs" />
     <Compile Include="Helpers\SavedProductCard.cs" />
     <Compile Include="Helpers\PickUpPointDTO.cs" />
     <Compile Include="Helpers\ProductDTO.cs" />
@@ -130,6 +131,9 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\OrderRegistrationPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>    
     <Page Include="Pages\AddReviewWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -172,6 +176,7 @@
     </Compile>
     <Compile Include="Pages\OrderRegistrationPage.xaml.cs">
       <DependentUpon>OrderRegistrationPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\AddReviewWindow.xaml.cs">
       <DependentUpon>AddReviewWindow.xaml</DependentUpon>
     </Compile>

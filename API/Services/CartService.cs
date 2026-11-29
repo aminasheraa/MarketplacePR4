@@ -44,6 +44,7 @@ namespace API.Services
                         pc.Product.ID,
                         pc.Product.Name,
                         pc.Product.CategoryID,
+                        pc.Product.Category.Name,
                         pc.Product.Description,
                         pc.Product.Price,
                         pc.Product.Image,
