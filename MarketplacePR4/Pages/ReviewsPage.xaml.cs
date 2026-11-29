@@ -107,8 +107,15 @@ namespace MarketplacePR4.Pages
             var response = await Api.Http.GetAsync($"api/review/{review.ID}");
             if (!response.IsSuccessStatusCode)
             {
-                string error = await response.Content.ReadAsStringAsync();
-                MessageBox.Show(error, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    MessageBox.Show("Необходимо авторизоваться.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    MessageBox.Show("У вас нет прав для просмотра отзывов.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    MessageBox.Show("Отзыв не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else
+                    MessageBox.Show("Не удалось загрузить отзыв.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+
                 return;
             }
 

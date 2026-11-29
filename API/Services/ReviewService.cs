@@ -120,6 +120,12 @@ namespace API.Services
                     Status = ResultStatus.InvalidData,
                     Message = "Текст отзыва не может быть пустым."
                 };
+            if (reviewDTO.Description.Length > 4000)
+                return new Result<int>
+                {
+                    Status = ResultStatus.InvalidData,
+                    Message = "Текст отзыва не должен превышать 4000 символов."
+                };
 
             Review review = new Review 
             { 
