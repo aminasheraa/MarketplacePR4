@@ -1,0 +1,34 @@
+﻿<Page x:Class="MarketplacePR4.Pages.PickMePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Background="#798da6"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="PickupPointsPage">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="Пункты выдачи" FontSize="24" FontWeight="Bold" Foreground="#490b1a" HorizontalAlignment="Center" Margin="10" FontFamily="Comic Sans MS"/>
+            <Button Content="Добавить новый пункт выдачи" Click="AddPickupPoint_Click" Background="#490b1a" Foreground="#e5ded2" Padding="10" Margin="10" FontFamily="Comic Sans MS"/>
+        </StackPanel>
+        <ListBox x:Name="pickupPointsList" Grid.Row="1" Background="#273751" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#798da6" CornerRadius="8" Margin="5" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="{Binding ID, StringFormat=Пункт №{0}}" FontSize="14" FontWeight="Bold" Foreground="#490b1a" FontFamily="Comic Sans MS"/>
+                            <TextBlock Text="{Binding Address}" FontSize="14" Foreground="#142841" TextWrapping="Wrap" Margin="5" FontFamily="Comic Sans MS"/>
+                            <Button Content="Редактировать" Click="EditPickupPoint_Click" Tag="{Binding}" Background="#273751" Foreground="#e5ded2" FontFamily="Comic Sans MS" BorderBrush="#273751"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Page>
