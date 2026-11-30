@@ -23,6 +23,9 @@ builder.Services.AddDbContext<MarketPlacePR4Context>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IPVZService, PVZService>();
+builder.Services.AddScoped<ICategoryServise, CategoryService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 var jwtKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!));
 
