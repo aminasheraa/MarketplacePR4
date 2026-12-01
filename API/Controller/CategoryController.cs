@@ -2,6 +2,7 @@
 using API.Interfaces;
 using API.Models;
 using API.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controller
@@ -19,6 +20,7 @@ namespace API.Controller
 
         // Получение всех категорий
         [HttpGet]
+        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> GetAll()
         {
             var result = await _service.GetAllAsync();
@@ -27,6 +29,7 @@ namespace API.Controller
 
         // Добавление категории
         [HttpPost]
+        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> Create([FromBody] CategoryDTO category)
         {
             if (category == null || string.IsNullOrWhiteSpace(category.Name))
@@ -41,6 +44,7 @@ namespace API.Controller
 
         // Редактирование категории
         [HttpPut("{id}")]
+        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> Update(int id, [FromBody] CategoryDTO category)
         {
             if (category == null || string.IsNullOrWhiteSpace(category.Name))

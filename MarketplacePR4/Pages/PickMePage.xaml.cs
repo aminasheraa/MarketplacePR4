@@ -41,7 +41,7 @@ namespace MarketplacePR4.Pages
                 using (HttpClient client = new HttpClient())
                 {
                     HttpResponseMessage response = await client.GetAsync(
-                        "https://localhost:7001/api/Pickup"
+                        "http://localhost:5009/api/Pickup"
                     );
 
                     if (!response.IsSuccessStatusCode)
@@ -80,6 +80,7 @@ namespace MarketplacePR4.Pages
             }
             AdminEditWindow window = new AdminEditWindow();
             window.ShowPickupPoint(pickup);
+            window.ShowPickupPoint(pickupPoint);
             if (window.ShowDialog() == true) LoadPickupPoints();
         }
 
@@ -88,7 +89,7 @@ namespace MarketplacePR4.Pages
         {
             AdminEditWindow window = new AdminEditWindow();
             window.ShowPickupPoint();
-            if (window.ShowDialog() == true)LoadPickupPoints();
+            if (window.ShowDialog() == true) LoadPickupPoints();
         }
     }
 }

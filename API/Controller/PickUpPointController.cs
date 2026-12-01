@@ -1,6 +1,7 @@
 ﻿using API.DTO;
 using API.Interfaces;
 using API.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controller
@@ -16,6 +17,7 @@ namespace API.Controller
         }
 
         [HttpGet]
+        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> GetAll()
         {
             var result = await _service.GetAllAsync();
@@ -23,6 +25,7 @@ namespace API.Controller
         }
 
         [HttpPost]
+        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> Create([FromBody] PickUpPointDTO pickup)
         {
             if (pickup == null || string.IsNullOrWhiteSpace(pickup.Address))
@@ -35,6 +38,7 @@ namespace API.Controller
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> Update(int id, [FromBody] PickUpPointDTO pickup)
         {
             if (pickup == null || string.IsNullOrWhiteSpace(pickup.Address))

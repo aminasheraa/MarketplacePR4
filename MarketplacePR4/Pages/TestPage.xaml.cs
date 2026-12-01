@@ -50,5 +50,10 @@ namespace MarketplacePR4.Pages
             var win = new AdminEditWindow();
             win.ShowDialog();
         }
+
+        private void pickmeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new PickMePage());
+        }
     }
 }

@@ -46,7 +46,7 @@
             <Button Content="Редактировать выбранную категорию" Click="EditSelectedCategory_Click" Background="#273751" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
             <TextBlock Text="Название категории:" Foreground="#142841" FontFamily="Comic Sans MS"/>
             <TextBox x:Name="CategoryNameTextBox" Margin="5" Background="#e5ded2" Foreground="#142841" FontFamily="Comic Sans MS"/>
-            <Button Content="Добавить категорию" Click="AddCategory_Click" Background="#490b1a" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
+            <Button Content="Добавить категорию" Click="Button_Click" Background="#490b1a" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
             <Button Content="Сохранить изменения" Click="SaveCategory_Click" Background="#273751" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
         </StackPanel>
 
