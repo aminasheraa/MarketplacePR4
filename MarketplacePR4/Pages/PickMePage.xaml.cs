@@ -71,14 +71,18 @@ namespace MarketplacePR4.Pages
                 NavigationService.GoBack();
             }
         }
-
         private void EditPickupPoint_Click(object sender, RoutedEventArgs e)
         {
-            PickUpPointDTO pickupPoint = (PickUpPointDTO)((Button)sender).Tag;
+            PickUpPointDTO pickup = (sender as Button).Tag as PickUpPointDTO;
+            if (pickup == null) 
+            {
+                return;
+            }
             AdminEditWindow window = new AdminEditWindow();
-            window.ShowPickupPoint(pickupPoint);
-            if (window.ShowDialog() == true)LoadPickupPoints();
+            window.ShowPickupPoint(pickup);
+            if (window.ShowDialog() == true) LoadPickupPoints();
         }
+
 
         private void AddPickupPoint_Click(object sender, RoutedEventArgs e)
         {
