@@ -16,6 +16,8 @@
             <Button x:Name="reviewsBtn" Content="Отзывы" Margin="5" Click="reviewsBtn_Click"/>
             <Button x:Name="adminEditBtn" Content="Окно редактирования админа" Margin="5" Click="adminEditBtn_Click"/>
             <Button x:Name="pickmeBtn" Content="Страница ПВЗ" Margin="5" Click="pickmeBtn_Click"/>
+            <Button x:Name="currentOrderBtn" Content="Страница конкретного заказа" Margin="5" Click="currentOrderBtn_Click"/>
+            <Button x:Name="logoutBtn" Content="Выйти" Margin="5" Click="logoutBtn_Click"/>
         </StackPanel>
     </Grid>
 </Page>

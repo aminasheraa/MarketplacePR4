@@ -29,17 +29,17 @@
                     <Border  Background="#d0bcfc" HorizontalAlignment="Stretch" Width="750" VerticalAlignment="Center" BorderThickness="1" CornerRadius="8" Padding="10" Margin="10" >
                         <StackPanel Orientation="Horizontal">
                             <Border CornerRadius="8"  HorizontalAlignment="Center" Margin="10" Background="White">
-                                <Image Margin="5" Source="{Binding Image}" Stretch="Uniform" Height="100" Width="100" ToolTip="Картинка товара"/>
+                                <Image Margin="5" Source="{Binding Product.Image}" Stretch="Uniform" Height="100" Width="100" ToolTip="Картинка товара"/>
                             </Border>
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap" FontWeight="Bold" Margin="5" ToolTip="Название товара" FontSize="20" FontFamily="Book Antiqua"/>
-                                <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}" TextWrapping="Wrap" Margin="5" ToolTip="Цена товара" FontFamily="Book Antiqua" FontSize="18"/>
+                                <TextBlock Text="{Binding Product.Name}" TextWrapping="Wrap" FontWeight="Bold" Margin="5" ToolTip="Название товара" FontSize="20" FontFamily="Book Antiqua"/>
+                                <TextBlock Text="{Binding Product.Price, StringFormat=Цена: {0}}" TextWrapping="Wrap" Margin="5" ToolTip="Цена товара" FontFamily="Book Antiqua" FontSize="18"/>
 
                                 <Border CornerRadius="8" Width="80" Height="30" Margin="10" Background="White" HorizontalAlignment="Left">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <Button x:Name="MinusBtn" Content="-" Background="Transparent" Height="20" Width="20" FontFamily="Book Antiqua" BorderThickness="0" FontSize="16" Margin="2"/>
-                                        <TextBlock x:Name="QuantityTb" Text="" VerticalAlignment="Center" Margin="2" FontFamily="Book Antiqua" FontSize="16"/>
-                                        <Button x:Name="AddBtn" Content="+" Background="Transparent" Height="20" Width="20" BorderThickness="0" FontSize="16" Margin="2" FontFamily="Book Antiqua"/>
+                                        <Button x:Name="MinusBtn" Content="-" Background="Transparent" Height="20" Width="20" FontFamily="Book Antiqua" BorderThickness="0" FontSize="16" Margin="2" Click="MinusBtn_Click"/>
+                                        <TextBlock x:Name="QuantityTb" Text="{Binding Quantity}" VerticalAlignment="Center" Margin="2" FontFamily="Book Antiqua" FontSize="16"/>
+                                        <Button x:Name="AddBtn" Content="+" Background="Transparent" Height="20" Width="20" BorderThickness="0" FontSize="16" Margin="2" FontFamily="Book Antiqua" Click="AddBtn_Click"/>
                                     </StackPanel>
 
                                 </Border>

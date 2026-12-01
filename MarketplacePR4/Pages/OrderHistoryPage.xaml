@@ -21,7 +21,7 @@
             <TextBlock Text="Мои заказы" FontSize="25" Margin="150,0,0,0" FontFamily="Book Antiqua" FontWeight="Bold" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <ListBox Grid.Row="1" x:Name="OrdersLB" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
+        <ListBox Grid.Row="1" MouseDoubleClick="OrdersLB_MouseDoubleClick" x:Name="OrdersLB" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" d:ItemsSource="{d:SampleData ItemCount=5}">
 <ListBox.ItemTemplate>
     <DataTemplate>
         <Border Width="750"

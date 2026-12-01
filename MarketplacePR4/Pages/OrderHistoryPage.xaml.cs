@@ -71,5 +71,12 @@ namespace MarketplacePR4.Pages
                 NavigationService.GoBack();
             }
         }
+
+        private void OrdersLB_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            var order = OrdersLB.SelectedItem as OrderDTO;
+            int orderID = order.ID;
+            NavigationService.Navigate(new OrderPage(orderID));
+        }
     }
 }

@@ -175,8 +175,5 @@ namespace MarketplacePR4.Pages
                 NavigationService.GoBack();
 
         }
-
     }
-
-
 }

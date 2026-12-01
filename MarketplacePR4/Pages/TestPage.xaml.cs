@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MarketplacePR4.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -54,6 +55,16 @@ namespace MarketplacePR4.Pages
         private void pickmeBtn_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new PickMePage());
+        }
+
+        private void currentOrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrderPage(1));
+        }
+
+        private void logoutBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AuthPage());
         }
     }
 }

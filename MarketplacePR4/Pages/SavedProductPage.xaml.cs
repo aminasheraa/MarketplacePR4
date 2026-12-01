@@ -102,5 +102,10 @@ namespace MarketplacePR4.Pages
             await Api.SendAsync<object>(HttpMethod.Delete, "savedproduct/" + card.ProductId);
             await LoadAsync();
         }
+
+        private void BackBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.GoBack();
+        }
     }
 }

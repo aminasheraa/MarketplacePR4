@@ -64,7 +64,6 @@ namespace API.Controller
         }
 
         [HttpGet("statuses")]
-        [Authorize(Roles = "Администратор")]
         public async Task<IActionResult> GetAllStatuses()
         {
             var result = await _service.GetAllStatusesAsync();

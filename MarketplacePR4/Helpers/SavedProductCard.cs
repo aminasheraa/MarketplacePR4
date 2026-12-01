@@ -51,21 +51,25 @@ namespace MarketplacePR4.Helpers
 
             try
             {
+                fileName = Path.GetFileName(fileName);
+
                 var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", fileName);
+
                 if (!File.Exists(path)) return null;
 
                 var bmp = new BitmapImage();
                 bmp.BeginInit();
-                bmp.CacheOption = BitmapCacheOption.OnLoad;   // файл не блокируется после загрузки
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
                 bmp.UriSource = new Uri(path);
                 bmp.DecodePixelWidth = 160;
                 bmp.EndInit();
                 bmp.Freeze();
+
                 return bmp;
             }
-            catch (Exception)
+            catch
             {
-                return null;   // битый файл: показываем серый квадрат вместо картинки
+                return null;
             }
         }
     }

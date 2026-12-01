@@ -31,18 +31,35 @@ namespace MarketplacePR4.Pages
             orderID = id;
 
             InitializeComponent();
+
             LoadData();
         }
 
         private async void LoadData()
         {
+            if (Session.IsAdmin)
+            {
+                saveBtn.Visibility = Visibility.Visible;
+                statusCB.Visibility = Visibility.Visible;
+
+                statusTBl.Visibility = Visibility.Collapsed;
+
+                //statusCB.SelectedValue = order.StatusID;
+            }
+            else
+            {
+                saveBtn.Visibility = Visibility.Collapsed;
+                statusCB.Visibility = Visibility.Collapsed;
+
+                statusTBl.Visibility = Visibility.Visible;
+                //statusTBl.Text = statuses.FirstOrDefault(s => s.ID == order.StatusID)?.Name;
+            }
+
             var response = await Api.Http.GetAsync($"api/order/{orderID}");
             if (!response.IsSuccessStatusCode)
             {
                 if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     MessageBox.Show("Необходимо авторизоваться.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
-                    MessageBox.Show("У вас нет прав для просмотра заказа.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
                     MessageBox.Show("Заказ не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 else
@@ -58,39 +75,15 @@ namespace MarketplacePR4.Pages
             productsList.ItemsSource = order.Products;
 
             var statusResponse = await Api.Http.GetAsync("api/order/statuses");
-            if (!statusResponse.IsSuccessStatusCode)
-            {
-                if (statusResponse.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-                    MessageBox.Show("Необходимо авторизоваться.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                else if (statusResponse.StatusCode == System.Net.HttpStatusCode.Forbidden)
-                    MessageBox.Show("У вас нет прав для просмотра статусов.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                else
-                    MessageBox.Show("Не удалось загрузить статусы заказов.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-
-                return;
-            }
 
             List<StatusDTO> statuses = await statusResponse.Content.ReadFromJsonAsync<List<StatusDTO>>();
             if (statuses == null) return;
             statusCB.ItemsSource = statuses;
 
             if (Session.IsAdmin)
-            {
-                saveBtn.Visibility = Visibility.Visible;
-                statusCB.Visibility = Visibility.Visible;
-
-                statusTBl.Visibility = Visibility.Collapsed;
-
                 statusCB.SelectedValue = order.StatusID;
-            }
             else
-            {
-                saveBtn.Visibility = Visibility.Collapsed;
-                statusCB.Visibility = Visibility.Collapsed;
-
-                statusTBl.Visibility = Visibility.Visible;
                 statusTBl.Text = statuses.FirstOrDefault(s => s.ID == order.StatusID)?.Name;
-            }
         }
 
         private async void saveBtn_Click(object sender, RoutedEventArgs e)

@@ -80,7 +80,6 @@ namespace MarketplacePR4.Pages
             }
             AdminEditWindow window = new AdminEditWindow();
             window.ShowPickupPoint(pickup);
-            window.ShowPickupPoint(pickupPoint);
             if (window.ShowDialog() == true) LoadPickupPoints();
         }
 

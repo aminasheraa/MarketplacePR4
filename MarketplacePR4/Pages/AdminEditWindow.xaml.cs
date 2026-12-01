@@ -13,7 +13,7 @@ namespace MarketplacePR4.Pages
 {
     public partial class AdminEditWindow : Window
     {
-        private readonly string apiUrl = "https://localhost:7001/api/";
+        private readonly string apiUrl = "http://localhost:5009/api/";
         private ProductDTO _product = new ProductDTO();
         private CategoryDTO _category = new CategoryDTO();
         private PickUpPointDTO _pickupPoint = new PickUpPointDTO();
@@ -46,8 +46,6 @@ namespace MarketplacePR4.Pages
 
         private async Task LoadCategoryList()
         {
-            List<CategoryDTO> categories = await GetCategories();
-            CategoryList.ItemsSource = categories;
             using (HttpClient client = new HttpClient())
             {
                 HttpResponseMessage response = await client.GetAsync("http://localhost:5009/api/Category");
@@ -57,6 +55,7 @@ namespace MarketplacePR4.Pages
                     return;
                 }
                 string json = await response.Content.ReadAsStringAsync();
+
                 List<CategoryDTO> categories = JsonConvert.DeserializeObject<List<CategoryDTO>>(json);
                 CategoryList.ItemsSource = categories;
             }
@@ -165,12 +164,6 @@ namespace MarketplacePR4.Pages
             try
             {
                 using (HttpClient client = new HttpClient())
-                HttpResponseMessage response;
-                if (_isEdit)
-                    response = await client.PutAsJsonAsync("http://localhost:5009/api/Product/" + _product.ID, productDTO);
-                else
-                    response = await client.PostAsJsonAsync("http://localhost:5009/api/Product", productDTO);
-                if (response.IsSuccessStatusCode)
                 {
                     HttpResponseMessage response;
                     if (_isEdit)
@@ -230,8 +223,6 @@ namespace MarketplacePR4.Pages
             try
             {
                 using (HttpClient client = new HttpClient())
-                HttpResponseMessage response = await client.PostAsJsonAsync("http://localhost:5009/api/Category", newCategory);
-                if (response.IsSuccessStatusCode)
                 {
                     HttpResponseMessage response = await client.PostAsJsonAsync(apiUrl + "Category", newCategory);
                     if (response.IsSuccessStatusCode)
@@ -276,8 +267,6 @@ namespace MarketplacePR4.Pages
             try
             {
                 using (HttpClient client = new HttpClient())
-                HttpResponseMessage response = await client.PutAsJsonAsync("http://localhost:5009/api/Category/" + _category.ID, _category);
-                if (response.IsSuccessStatusCode)
                 {
                     HttpResponseMessage response = await client.PutAsJsonAsync(apiUrl + "Category/" + _category.ID, _category);
                     if (response.IsSuccessStatusCode)
@@ -312,12 +301,6 @@ namespace MarketplacePR4.Pages
             try
             {
                 using (HttpClient client = new HttpClient())
-                HttpResponseMessage response;
-                if (_isPickUpPointEdit)
-                    response = await client.PutAsJsonAsync("http://localhost:5009/api/PVZ/" + _pickupPoint.ID, _pickupPoint);
-                else
-                    response = await client.PostAsJsonAsync("http://localhost:5009/api/PVZ", _pickupPoint);
-                if (response.IsSuccessStatusCode)
                 {
                     HttpResponseMessage response;
                     if (_isPickUpPointEdit)
