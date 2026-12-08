@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MarketplacePR4.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -52,6 +53,96 @@ namespace MarketplacePR4.Pages
         {
             DialogResult = false;
             Close();
+        }
+    }
+}
+using System.Net.Http.Json;
+
+namespace MarketplacePR4.Pages
+{
+    /// <summary>
+    /// Логика взаимодействия для AddReviewWindow.xaml
+    /// </summary>
+    public partial class AddReviewWindow : Window
+    {
+        private int productID;
+        public AddReviewWindow(int id)
+        {
+            InitializeComponent();
+
+            productID = id;
+            LoadData();
+        }
+
+        private async void LoadData()
+        {
+            var response = await Api.Http.GetAsync($"api/product/{productID}");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    MessageBox.Show("Необходимо авторизоваться.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    MessageBox.Show("У вас нет прав для просмотра товара.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    MessageBox.Show("Товар не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else
+                    MessageBox.Show("Не удалось загрузить товар.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                Close();
+                return;
+            }
+
+            ProductDTO product = await response.Content.ReadFromJsonAsync<ProductDTO>();
+
+            if (product != null)
+                productTBl.Text = product.Name;
+        }
+
+        private void ratingTB_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !(char.IsDigit(e.Text[0]) || e.Text == "." || e.Text == ",");
+        }
+
+        private async void addReviewBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (!decimal.TryParse(ratingTB.Text.Replace(',', '.'), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out decimal rating) || rating < 1 || rating > 5 || decimal.Round(rating, 2) != rating)
+            {
+                MessageBox.Show("Введите оценку от 1 до 5, максимум два знака после запятой.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(descriptionTB.Text))
+            {
+                MessageBox.Show("Введите текст отзыва.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            PostReviewDTO reviewDTO = new PostReviewDTO
+            {
+                ProductID = productID,
+                Rating = rating,
+                Description = descriptionTB.Text.Trim()
+            };
+
+            var response = await Api.Http.PostAsJsonAsync("api/review/post", reviewDTO);
+
+            if (response.IsSuccessStatusCode)
+            {
+                MessageBox.Show("Отзыв успешно добавлен!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                Close();
+            }
+            else
+            {
+                if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    MessageBox.Show("Необходимо авторизоваться.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    MessageBox.Show("Пользователь или товар не найден.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                    MessageBox.Show("Некорректные данные отзыва.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                else
+                    MessageBox.Show("Не удалось добавить отзыв.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

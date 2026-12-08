@@ -1,0 +1,60 @@
+﻿<Window x:Class="MarketplacePR4.Pages.AdminEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование"
+        Height="550" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#798da6">
+
+    <Grid>
+        <StackPanel x:Name="ProductPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
+
+                <TextBlock Text="Редактирование товара" FontSize="20" FontWeight="Bold" Foreground="#490b1a" HorizontalAlignment="Center" Margin="5" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Название товара:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Background="#e5ded2" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Категория товара:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+
+            <ComboBox x:Name="ProductCategoryComboBox" DisplayMemberPath="Name" SelectedValuePath="ID" SelectedValue="{Binding CategoryID}" Background="#e5ded2" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <Button Content="Добавить категорию" Click="OpenAddCategory_Click" Background="#490b1a" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Цена:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" Background="#e5ded2" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Описание товара:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Height="60" AcceptsReturn="True" Background="#e5ded2" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Количество на складе:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox Text="{Binding StockQuantity, UpdateSourceTrigger=PropertyChanged}" Background="#e5ded2" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Количество в упаковке:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox Text="{Binding PackageCount, UpdateSourceTrigger=PropertyChanged}" Background="#e5ded2" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <TextBlock Text="Наличие:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <CheckBox Content="В наличии" IsChecked="{Binding IsAvailable}" Foreground="#142841" Margin="3" FontFamily="Comic Sans MS"/>
+
+            <Button Content="Сохранить" Click="SaveProduct_Click" Background="#490b1a" Foreground="#e5ded2" Margin="10" FontFamily="Comic Sans MS"/>
+            </StackPanel>
+
+        <StackPanel x:Name="CategoryPanel" Visibility="Visible" HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
+
+            <TextBlock Text="Управление категориями" FontSize="24" FontWeight="Bold" Foreground="#490b1a" HorizontalAlignment="Center" Margin="5" FontFamily="Comic Sans MS"/>
+            <TextBlock Text="Список категорий:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <ListBox x:Name="CategoryList" DisplayMemberPath="Name" Height="150" Margin="5" Background="#e5ded2" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <Button Content="Редактировать выбранную категорию" Click="EditSelectedCategory_Click" Background="#273751" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
+            <TextBlock Text="Название категории:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox x:Name="CategoryNameTextBox" Margin="5" Background="#e5ded2" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <Button Content="Добавить категорию" Click="AddCategory_Click" Background="#490b1a" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
+            <Button Content="Сохранить изменения" Click="SaveCategory_Click" Background="#273751" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
+        </StackPanel>
+
+        <StackPanel x:Name="PickupPointPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
+            <TextBlock x:Name="PickupPointTitle" Text="Редактирование ПВЗ" FontSize="24" FontWeight="Bold" Foreground="#490b1a" HorizontalAlignment="Center" Margin="5" FontFamily="Comic Sans MS"/>
+            <TextBlock Text="Адрес пункта выдачи:" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <TextBox x:Name="PickupPointAddressTextBox" Margin="5" Background="#e5ded2" Foreground="#142841" FontFamily="Comic Sans MS"/>
+            <Button Content="Сохранить" Click="SavePickupPoint_Click" Background="#490b1a" Foreground="#e5ded2" Margin="5" FontFamily="Comic Sans MS"/>
+        </StackPanel>
+    </Grid>
+</Window>

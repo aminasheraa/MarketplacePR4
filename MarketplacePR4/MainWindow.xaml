@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MarketplacePR4"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="онлайн-маркетплейс GMWOG || GG.MOW || WONGG" Height="450" Width="800">
     <Grid>
-        <Frame Source="Pages/CatalogPage.xaml"/>
+        <Frame Source="Pages/AuthPage.xaml" NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>
