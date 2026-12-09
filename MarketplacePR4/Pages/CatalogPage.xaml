@@ -6,8 +6,9 @@
       xmlns:local="clr-namespace:MarketplacePR4.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Каталог"
+      Title="Каталог" Loaded="Page_Loaded"
       Background="#FFF5F7">
+    
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -15,16 +16,31 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="Каталог товаров" FontSize="28" FontWeight="Bold" Foreground="#FF85A2" Margin="0,0,0,15"/>
 
-        <Grid Grid.Row="0" Margin="0,50,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="120"/>
-            </Grid.ColumnDefinitions>
-            <TextBox x:Name="SearchTB" Grid.Column="0" Height="35" FontSize="14" Padding="10,0" VerticalContentAlignment="Center" TextChanged="SearchTB_TextChanged"/>
-            <Button Grid.Column="1" Content="Найти" Height="35" Margin="10,0,0,0" Background="#FF85A2" Foreground="White" BorderThickness="0" Click="ApplyBtn_Click"/>
-        </Grid>
+        <StackPanel Grid.Row="0" Margin="10,5,10,10">
+            <!-- Заголовок и кнопка -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Каталог товаров" FontSize="28" FontWeight="Bold" Foreground="#5A3E4B" VerticalAlignment="Center"/>
+                <Button x:Name="TestBtn" Grid.Column="1" Content="Тест" Width="120" Height="38" Background="#A9BA9C" Foreground="#3A2119" FontSize="14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" Click="TestBtn_Click"/>
+            </Grid>
+
+            <!-- Поиск -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="120"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="SearchTB" Grid.Column="0" Height="38" FontSize="14" Padding="10,0" VerticalContentAlignment="Center" Background="#FFF9F6" BorderBrush="#D9CBC2" TextChanged="SearchTB_TextChanged"/>
+                <Button Grid.Column="1" Content="Найти" Height="38" Margin="10,0,0,0" Background="#FF85A2" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" Click="ApplyBtn_Click"/>
+            </Grid>
+        </StackPanel>
+
 
         <WrapPanel Grid.Row="1" Margin="0,15,0,15">
             <ComboBox x:Name="CategoryCB" Width="180" Height="35" Margin="0,0,10,0" Background="White" SelectionChanged="CategoryCB_SelectionChanged"/>
@@ -58,7 +74,7 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="#FFE4EC" CornerRadius="10">
-                                    <TextBlock Text="Фото" FontSize="20" Foreground="#FF85A2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Image Stretch="Uniform" Loaded="ProductImage_Loaded"/>
                                 </Border>
                                 <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="#5A3E4B" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Grid.Row="2" Text="{Binding Rating, StringFormat={}{0:F1}}" FontSize="12" Foreground="#FF85A2" Margin="0,5,0,0"/>

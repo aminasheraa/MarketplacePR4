@@ -50,12 +50,12 @@ namespace MarketplacePR4.Pages
                 ErrorText.Text = result.Error;
                 return;
             }
-            NavigationService?.Navigate(new Pages.TestPage());
+            NavigationService?.Navigate(new CatalogPage());
         }
 
         private void ToAuth_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService?.Navigate(new Pages.RegisterPage());
+            NavigationService?.Navigate(new RegisterPage());
         }
     }
 }

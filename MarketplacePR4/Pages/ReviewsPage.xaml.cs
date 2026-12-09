@@ -141,8 +141,8 @@ namespace MarketplacePR4.Pages
                     }
                     else
                     {
-                        MessageBox.Show("Отзыв успешно удалён!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                         LoadData();
+                        MessageBox.Show("Отзыв успешно удалён!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
             }

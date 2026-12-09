@@ -69,12 +69,12 @@ namespace MarketplacePR4.Pages
                 return;
             }
 
-            NavigationService?.Navigate(new Pages.SavedProductPage());
+            NavigationService?.Navigate(new CatalogPage());
         }
 
         private void ToLogin_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService?.Navigate(new Pages.AuthPage());
+            NavigationService?.Navigate(new AuthPage());
         }
 
     }
